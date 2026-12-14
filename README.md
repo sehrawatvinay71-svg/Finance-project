@@ -5,18 +5,18 @@ This project compares a risk-neutral Neural SDE with Black–Scholes on end-of-d
 ## Data and preprocessing
 
 - [Raw data](raw%20data/) contains 14 annual Parquet files from 2010–2023. The [Kaggle distribution](https://www.kaggle.com/datasets/dudesurfin/spy-options-eod-volatility-surface-2010-2023) is listed as MIT and credits [OptionsDX](https://www.optionsdx.com/product/spy-option-chains/) as the original data source.
-- The preprocessing script generates `cleaned data/` locally. It adds daily input series from Yahoo Finance, whose [data terms](https://help.yahoo.com/kb/SLN2310.html) restrict redistribution.
+- [Cleaned data](cleaned%20data/) contains the 14 filtered annual files with all 4,260,652 option rows. The public copies omit `risk_free_rate`, `dividend_yield`, `bs_price`, and the separate daily market-input cache because they include or use Yahoo Finance values. [Yahoo Finance data terms](https://help.yahoo.com/kb/SLN2310.html)
 
-From the repository root, install the preprocessing dependencies and regenerate the cleaned Parquet files:
+From the repository root, install the preprocessing dependencies and generate the complete training files in `training data/`:
 
 ```sh
 python -m pip install -r "data preprecessing code/requirements.txt"
-python "data preprecessing code/preprocess_spy_options.py" --input-dir "raw data" --output-dir "cleaned data"
+python "data preprecessing code/preprocess_spy_options.py" --input-dir "raw data" --output-dir "training data"
 ```
 
 ## Training and evaluation
 
-Open [Final_trained_model.ipynb](Final_trained_model.ipynb) in a Jupyter kernel with NumPy, pandas, PyArrow, Matplotlib and a CUDA-enabled PyTorch installation. Run the cells in order to reproduce the training and evaluation. The notebook loads the annual files from `cleaned data/` by default and saves the full run in `final_neural_sde_results_full/`.
+Open [Final_trained_model.ipynb](Final_trained_model.ipynb) in a Jupyter kernel with NumPy, pandas, PyArrow, Matplotlib and a CUDA-enabled PyTorch installation. Run the cells in order to reproduce the training and evaluation. The notebook looks for complete annual files in `training data/` first and saves the full run in `final_neural_sde_results_full/`.
 
 | Split | Quote dates | Rows |
 |---|---|---:|
